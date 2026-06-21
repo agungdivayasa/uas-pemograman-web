@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ffffff; /* White background for Light Mode */
+  --foreground: #0f172a; /* Slate 900 for text */
+  --card-bg: #f8fafc; /* Slate 50 for cards in Light Mode */
+  --card-border: #e2e8f0;
+  --card-hover-border: #22c55e; /* Green 500 */
+  --text-muted: #64748b;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+}
+
+.dark {
+  --background: #000000; /* Pure Black for Dark Mode */
+  --foreground: #f8fafc; /* White for text */
+  --card-bg: #0a0a0a; /* Very dark gray for cards */
+  --card-border: #171717; /* Neutral 900 */
+  --card-hover-border: #15803d; /* Green 700 */
+  --text-muted: #9ca3af;
+  --input-bg: #0a0a0a;
+  --input-border: #262626;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card-bg);
+  --color-card-border: var(--card-border);
+  --color-card-hover-border: var(--card-hover-border);
+  --color-text-muted: var(--text-muted);
+  --color-input-bg: var(--input-bg);
+  --color-input-border: var(--input-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    text-decoration 0.2s ease;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
